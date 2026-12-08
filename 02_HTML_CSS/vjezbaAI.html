@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Učenje HTML5</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Učenje HTML5</h1>
+        <p>Osnovne HTML oznake i njihova primjena u praksi.</p>
+    </header>
+
+    <hr>
+
+    <nav>
+        <a href="#naslovi">Naslovi</a> |
+        <a href="#tekst">Tekst</a> |
+        <a href="#slike">Slike</a> |
+        <a href="#poveznice">Poveznice</a> |
+        <a href="#popisi">Popisi</a> |
+        <a href="#tablice">Tablice</a> |
+        <a href="#obrasci">Obrasci</a>
+    </nav>
+
+    <hr>
+
+    <main>
+
+        <section id="naslovi">
+            <h2>1. HTML oznake za naslove</h2>
+
+            <p>Naslovi se koriste za organizaciju sadržaja.</p>
+
+            <h1>Naslov h1</h1>
+            <h2>Naslov h2</h2>
+            <h3>Naslov h3</h3>
+            <h4>Naslov h4</h4>
+            <h5>Naslov h5</h5>
+            <h6>Naslov h6</h6>
+        </section>
+
+        <hr>
+
+        <section id="tekst">
+            <h2>2. Oznake za oblikovanje teksta</h2>
+
+            <p>Ovo je običan tekst u odlomku.</p>
+
+            <p><strong>Ovo je važan tekst.</strong></p>
+
+            <p><em>Ovo je naglašen tekst.</em></p>
+
+            <p><mark>Ovo je označen tekst.</mark></p>
+
+            <p><del>Ovo je izbrisani tekst.</del></p>
+
+            <p><u>Ovo je podcrtani tekst.</u></p>
+
+            <p>H<sub>2</sub>O – primjer indeksa.</p>
+
+            <p>2<sup>3</sup> – primjer eksponenta.</p>
+        </section>
+
+        <hr>
+
+        <section id="slike">
+            <h2>3. Dodavanje slika</h2>
+
+            <p>Slike se dodaju pomoću oznake img.</p>
+
+            <img
+                src="https://picsum.photos/300/200"
+                alt="Primjer fotografije"
+                width="300"
+                height="200"
+            >
+
+            <p>Atributi:</p>
+            <ul>
+                <li>src – putanja do slike</li>
+                <li>alt – alternativni tekst</li>
+                <li>width – širina slike</li>
+                <li>height – visina slike</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section id="poveznice">
+            <h2>4. Poveznice</h2>
+
+            <p>Primjer poveznice na drugu web-stranicu:</p>
+
+            <a href="https://www.google.com" target="_blank">
+                Otvori Google
+            </a>
+
+            <p>Primjer poveznice na e-mail:</p>
+
+            <a href="mailto:info@example.com">
+                Pošalji e-mail
+            </a>
+        </section>
+
+        <hr>
+
+        <section id="popisi">
+            <h2>5. Popisi</h2>
+
+            <h3>Neuređeni popis</h3>
+
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+
+            <h3>Uređeni popis</h3>
+
+            <ol>
+                <li>Otvori uređivač koda.</li>
+                <li>Napiši HTML dokument.</li>
+                <li>Spremi datoteku.</li>
+                <li>Otvori stranicu u pregledniku.</li>
+            </ol>
+        </section>
+
+        <hr>
+
+        <section id="tablice">
+            <h2>6. HTML tablice</h2>
+
+            <table border="1">
+                <caption>Raspored učenja</caption>
+
+                <thead>
+                    <tr>
+                        <th>Dan</th>
+                        <th>Tema</th>
+                        <th>Trajanje</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Ponedjeljak</td>
+                        <td>HTML osnove</td>
+                        <td>1 sat</td>
+                    </tr>
+
+                    <tr>
+                        <td>Utorak</td>
+                        <td>HTML atributi</td>
+                        <td>2 sata</td>
+                    </tr>
+
+                    <tr>
+                        <td>Srijeda</td>
+                        <td>CSS osnove</td>
+                        <td>1 sat</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="obrasci">
+            <h2>7. HTML obrasci (Form)</h2>
+
+            <form action="#" method="get">
+
+                <p>
+                    <label for="ime">Ime i prezime:</label>
+                    <input type="text" id="ime" name="ime" placeholder="Upiši ime">
+                </p>
+
+                <p>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email">
+                </p>
+
+                <p>
+                    <label for="lozinka">Lozinka:</label>
+                    <input type="password" id="lozinka" name="lozinka">
+                </p>
+
+                <p>Odaberi omiljeni predmet:</p>
+
+                <input type="radio" id="html" name="predmet" value="HTML">
+                <label for="html">HTML</label>
+
+                <input type="radio" id="css" name="predmet" value="CSS">
+                <label for="css">CSS</label>
+
+                <p>
+                    <input type="checkbox" id="suglasnost" name="suglasnost">
+                    <label for="suglasnost">Prihvaćam uvjete.</label>
+                </p>
+
+                <p>
+                    <label for="poruka">Poruka:</label>
+                    <br>
+                    <textarea id="poruka" name="poruka" rows="4" cols="30"></textarea>
+                </p>
+
+                <button type="submit">Pošalji</button>
+                <button type="reset">Poništi</button>
+
+            </form>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>8. Semantičke HTML5 oznake</h2>
+
+            <p>HTML5 ima oznake koje opisuju značenje sadržaja:</p>
+
+            <ul>
+                <li>header – zaglavlje stranice</li>
+                <li>nav – navigacija</li>
+                <li>main – glavni sadržaj</li>
+                <li>section – zasebna cjelina</li>
+                <li>article – samostalni sadržaj</li>
+                <li>aside – dodatni sadržaj</li>
+                <li>footer – podnožje stranice</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>Moja prva HTML5 edukativna stranica.</p>
+        <p>&copy; 2026. Sva prava pridržana.</p>
+    </footer>
+
+</body>
+</html>
