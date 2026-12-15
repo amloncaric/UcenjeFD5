@@ -1,0 +1,179 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #102d25, #164b38, #09251e);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.santa {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 38px;
+    color: #f5d58b;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #d7e8df;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #f5d58b;
+}
+
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #d5bd7c;
+    outline: none;
+    resize: vertical;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fffdf5;
+    color: #183b2c;
+}
+
+textarea:focus {
+    border-color: #e7a74b;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.draw-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #c83d42;
+    color: white;
+}
+
+.reveal-btn {
+    background: #e6bd69;
+    color: #183b2c;
+    margin-top: 15px;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 1px solid #d5bd7c;
+    color: white;
+    margin-top: 20px;
+}
+
+#result {
+    display: none;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+#result h2 {
+    margin-bottom: 20px;
+}
+
+.participant {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.participant strong {
+    color: #f5d58b;
+}
+
+.secret-name {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.hidden-name {
+    color: #d7e8df;
+    font-style: italic;
+}
+
+.message {
+    margin-top: 20px;
+    color: #f5d58b;
+    font-size: 14px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #b7cfc2;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}

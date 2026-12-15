@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Santa 🎅</title>
+<link rel="stylesheet" href="stil.css">
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="santa">🎅🏻</div>
+
+    <h1>Secret Santa</h1>
+
+    <p class="subtitle">
+        Vrijeme je za malo božićne čarolije! 🎄<br>
+        Unesite imena i započnite izvlačenje.
+    </p>
+
+    <div id="setup">
+
+        <h2>🎁 Tko sudjeluje?</h2>
+
+        <textarea id="names"
+        placeholder="Upišite imena, svako u novi red...&#10;&#10;Ana&#10;Marko&#10;Ivana&#10;Petar"></textarea>
+
+        <button class="draw-btn" onclick="drawNames()">
+            🎁 Izvuci imena
+        </button>
+
+    </div>
+
+    <div id="result">
+
+        <h2>✨ Vaše Secret Santa izvlačenje</h2>
+
+        <p class="subtitle">
+            Svaki sudionik može otkriti samo svoje izvlačenje.
+        </p>
+
+        <div id="participants"></div>
+
+        <p class="message" id="message"></p>
+
+        <button class="reset-btn" onclick="resetGame()">
+            ↻ Novo izvlačenje
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ and Christmas magic
+    </div>
+
+</div>
+
+<script>
+
+let assignments = [];
+let revealed = [];
+
+function drawNames() {
+
+    const input = document.getElementById("names").value;
+
+    const names = input
+        .split("\n")
+        .map(name => name.trim())
+        .filter(name => name !== "");
+
+    const uniqueNames = [...new Set(
+        names.map(name => name.toLowerCase())
+    )];
+
+    if (names.length < 2) {
+        alert("Potrebne su najmanje dvije osobe!");
+        return;
+    }
+
+    if (uniqueNames.length !== names.length) {
+        alert("Svaka osoba mora biti unesena samo jednom!");
+        return;
+    }
+
+    // Nasumično miješanje dok nitko ne izvuče sebe
+    let shuffled;
+    let attempts = 0;
+
+    do {
+        shuffled = [...names];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [shuffled[i], shuffled[j]] =
+            [shuffled[j], shuffled[i]];
+        }
+
+        attempts++;
+
+    } while (
+        shuffled.some((name, i) => name === names[i])
+        && attempts < 10000
+    );
+
+    if (shuffled.some((name, i) => name === names[i])) {
+        alert("Došlo je do pogreške. Pokušajte ponovno.");
+        return;
+    }
+
+    assignments = names.map((name, i) => ({
+        giver: name,
+        receiver: shuffled[i]
+    }));
+
+    revealed = [];
+
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    renderParticipants();
+}
+
+function renderParticipants() {
+
+    const container = document.getElementById("participants");
+
+    container.innerHTML = "";
+
+    assignments.forEach((person, index) => {
+
+        const div = document.createElement("div");
+        div.className = "participant";
+
+        const name = document.createElement("strong");
+        name.textContent = "🎄 " + person.giver;
+
+        const button = document.createElement("button");
+
+        button.className = "reveal-btn";
+
+        if (revealed.includes(index)) {
+
+            button.textContent = "🎁 " + person.receiver;
+            button.disabled = true;
+            button.style.opacity = "0.7";
+
+        } else {
+
+            button.textContent = "Otkrij ime";
+
+            button.onclick = () => revealName(index);
+        }
+
+        div.appendChild(name);
+        div.appendChild(button);
+
+        container.appendChild(div);
+    });
+
+    document.getElementById("message").textContent =
+        revealed.length === assignments.length
+        ? "🎉 Svi su saznali kome kupuju poklon!"
+        : "Otkriveno: " + revealed.length +
+          " / " + assignments.length;
+}
+
+function revealName(index) {
+
+    alert(
+        assignments[index].giver +
+        ", tvoj Secret Santa zadatak je: " +
+        assignments[index].receiver + " 🎁"
+    );
+
+    revealed.push(index);
+
+    renderParticipants();
+}
+
+function resetGame() {
+
+    if (confirm("Želite li započeti novo izvlačenje?")) {
+
+        assignments = [];
+        revealed = [];
+
+        document.getElementById("result").style.display = "none";
+        document.getElementById("setup").style.display = "block";
+    }
+}
+
+// Božićne pahuljice
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 13000);
+}
+
+setInterval(createSnow, 400);
+
+</script>
+
+</body>
+</html>
