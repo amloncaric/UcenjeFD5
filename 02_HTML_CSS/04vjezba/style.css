@@ -1,0 +1,56 @@
+body{
+    background-color: antiquewhite;
+}
+
+.desno{
+    float: left;
+}
+
+.clear{
+    clear: both;
+}
+
+#izbornik{
+    display: flex;
+    list-style-type: none;
+    gap: 20px;
+}
+
+#izbornik > li{
+    /* border: 1px solid blue; */
+    padding: 20px;
+}
+
+#izbornik > li > a{
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    padding-bottom: 10px;
+}
+
+#izbornik > li > a:hover{
+    border-bottom: 4px solid orange;
+}
+
+/* AI CSS primjer float*/
+
+ img {
+            float: left;
+            width: 150px;
+            margin-right: 15px;
+        }
+
+
+        /*AI primjer flex*/
+.navigacija {
+            display: flex;
+            justify-content: space-around;
+            background-color: lightblue;
+            padding: 20px;
+        }
+
+        .navigacija a {
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+        }
